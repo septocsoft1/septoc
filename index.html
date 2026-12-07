@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سپتاک | نرم‌افزارهای کارگاهی ساده، سریع و دقیق</title>
+<meta name="description" content="سپتاک (Septoc) نرم‌افزارهای تخصصی و کاربردی می‌سازد. ProCut: نقشه برش پروفیل، آلومینیوم و آهن با کمترین پرت، سریع و بدون نیاز به اینترنت.">
+<meta name="theme-color" content="#0a1020">
+<meta property="og:title" content="سپتاک | نرم‌افزارهای کارگاهی">
+<meta property="og:description" content="ProCut؛ نقشه برش پروفیل در چند ثانیه، با کمترین شاخه و کمترین پرت.">
+<meta property="og:image" content="septoc.webp">
+<link rel="icon" type="image/webp" href="septoc.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap">
+<style>
+:root{--ink:#0a1020;--panel:#111a30;--line:#24325a;--text:#eaf0ff;--mute:#a9b8da;--blue:#35aaff;--amber:#ffb84d;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--ink);color:var(--text);line-height:1.95;padding-bottom:env(safe-area-inset-bottom);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.w{max-width:940px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:9;background:rgba(10,16,32,.95);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem}
+.brand img{width:38px;height:38px;border-radius:10px}
+nav{display:none;gap:22px;color:var(--mute)}
+nav a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:12px;font:inherit;font-weight:600;border:1px solid var(--line);color:var(--text);background:transparent;cursor:pointer}
+.btn.go{background:var(--amber);border-color:var(--amber);color:#1b1200;font-weight:800}
+.btn.sm{min-height:40px;padding:0 16px;font-size:.9rem}
+.btn:hover{border-color:var(--blue)}
+.btn.go:hover{filter:brightness(1.08)}
+section{padding:40px 0 6px}
+h1{font-size:clamp(1.8rem,7vw,3rem);line-height:1.5;font-weight:800;max-width:14em}
+h2{font-size:clamp(1.4rem,5vw,1.9rem);line-height:1.6;font-weight:800;margin-bottom:6px}
+h3{font-size:1.1rem;font-weight:800}
+.lead{color:var(--mute);font-size:1.05rem;max-width:36em;margin:14px 0 22px}
+.brandhero{display:grid;gap:26px;padding-top:30px;align-items:center}
+.brandhero>img{width:min(60vw,250px);height:auto;border-radius:28px;border:1px solid var(--line);justify-self:center}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.pillars{display:grid;gap:12px;margin-top:30px}
+.pillars div{border-inline-start:3px solid var(--blue);padding:0 14px}
+.pillars span{display:block;color:var(--mute)}
+.apps-head{margin-top:26px}
+.apps-sub{color:var(--mute);font-size:1.02rem;margin:6px 0 18px}
+.apps{display:grid;gap:12px;margin-top:0}
+.card{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.card:hover{border-color:var(--blue)}
+.card img{width:56px;height:56px;border-radius:14px;flex:none}
+.card div{flex:1;min-width:0}
+.card p{color:var(--mute);font-size:.92rem;line-height:1.7}
+.pro{margin-top:24px;padding-top:44px;border-top:1px solid var(--line)}
+.gallery-sec{margin-top:38px}
+.stage{margin:16px auto 8px;display:grid;justify-items:center;gap:10px;max-width:360px}
+.swap-box{position:relative;width:min(72vw,270px);height:420px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.swap-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0d1528;opacity:0;transition:opacity .45s ease}
+.swap-box img.active{opacity:1}
+.caption{color:var(--mute);font-size:.92rem;text-align:center;min-height:1.6em}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots button{width:30px;height:30px;border:0;background:none;cursor:pointer;position:relative}
+.dots button::after{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--line)}
+.dots button[aria-current=true]::after{background:var(--blue)}
+.steps{counter-reset:s;display:grid;gap:12px;margin-top:16px}
+.steps div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px 14px 14px;display:flex;gap:14px}
+.steps div::before{counter-increment:s;content:counter(s,persian);flex:none;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#04101f;font-weight:800;display:grid;place-items:center}
+.steps span{color:var(--mute);display:block}
+.feats{display:grid;gap:10px;margin-top:16px}
+.feats div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.feats span{display:block;color:var(--mute);font-size:.95rem;line-height:1.8}
+.demo{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.cta{margin-top:38px;background:var(--panel);border:1px solid var(--amber);border-radius:22px;padding:24px 20px}
+.faq{display:grid;gap:10px;margin-top:14px}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.faq summary{font-weight:800;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq details p{color:var(--mute);margin-top:8px;font-size:.95rem;line-height:1.8}
+footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 34px;color:var(--mute);font-size:.9rem}
+@media(min-width:760px){nav{display:flex}.brandhero{grid-template-columns:1.3fr 1fr}.brandhero>img{order:2}.pillars{grid-template-columns:repeat(3,1fr)}.apps,.feats{grid-template-columns:1fr 1fr}.steps{grid-template-columns:repeat(3,1fr)}.steps div{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.swap-box img{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="w bar">
+<a class="brand" href="#top"><img src="septoc.webp" alt="لوگوی سپتاک">سپتاک</a>
+<nav aria-label="منوی اصلی"><a href="#apps">نرم‌افزارها</a></nav>
+<a class="btn sm go" href="#contact">ارتباط با ما</a>
+</div></header>
+
+<main id="top">
+<section class="w brandhero">
+<div>
+<h1>نرم‌افزارهایی که از دل کارگاه بیرون آمده‌اند</h1>
+<p class="lead">سپتاک ابزارهای سبک، سریع و دقیق می‌سازد؛ برای مسائلی که هر روز سر کار می‌بینید اما کاغذ و ماشین‌حساب جوابگویشان نیستند. هر برنامه یک کار را در برمی‌گیرد و آن را بی‌دردسر درست انجام می‌دهد.</p>
+<div class="row"><a class="btn go" href="#apps">دیدن نرم‌افزارها</a><a class="btn" href="#contact">ارتباط با ما</a></div>
+</div>
+<img src="septoc.webp" alt="نشان سپتاک">
+</section>
+
+<section class="w">
+<div class="pillars">
+<div><h3>ساده</h3><span>فقط همان چیزی که لازم دارید، بدون منوهای پیچ‌درپیچ.</span></div>
+<div><h3>سریع</h3><span>جواب در چند ثانیه، هم روی گوشی و هم روی سیستم کارگاه.</span></div>
+<div><h3>همراه همیشگی شما</h3><span>دارای پشتیبانی دائم</span></div>
+</div>
+</section>
+
+<section class="w" id="apps">
+<h2 class="apps-head">نرم‌افزارهای سپتاک</h2>
+<p class="apps-sub">هر برنامه برای یک کار مشخص ساخته شده است.</p>
+<div class="apps">
+<a class="card" href="#procut"><img src="septoc.webp" alt=""><div><h3>ProCut؛ بهینه برش پروفیل</h3><p>کمترین شاخه، کمترین پرت، در چند ثانیه.</p></div><span class="btn sm">مشاهده</span></a>
+</div>
+</section>
+
+<section class="w pro" id="procut">
+<h2>ProCut؛ نقشه برش پروفیل در چند ثانیه</h2>
+<p class="lead">هر کارگاه‌داری می‌داند چیدن اندازه‌ها روی شاخه چقدر وقت می‌گیرد، و یک چیدمان بد یعنی چند شاخهٔ اضافه و پرتی که پولش را شما داده‌اید. ProCut این بار را از دوش شما برمی‌دارد: اندازه‌ها را می‌نویسید و نقشهٔ برش هر شاخه را با مقدار پرتش جلوی چشمتان می‌بینید. حتی پای کار و بدون نیاز به سیستمِ ثابت، بهینه برش همیشه همراه شماست و نسخه نصبی اندروید و ویندوز هم در دسترس است. ساخته‌شده برای کارگاه‌های آلومینیوم، UPVC، آهن و پروفیل.</p>
+
+<h2 style="margin-top:34px">چطور کار می‌کند؟</h2>
+<div class="steps">
+<div><h3>طول شاخه و تیغه</h3><span>طول شاخه (مثلاً ۶۰۰۰) و ضخامت تیغه را وارد کنید.</span></div>
+<div><h3>اندازه‌ها و انبار</h3><span>اندازه‌های سفارش را بنویسید و اگر تکهٔ باقی‌مانده دارید، آن را هم اضافه کنید.</span></div>
+<div><h3>محاسبه</h3><span>دکمه را بزنید؛ نقشهٔ برش هر شاخه و پرت آن آماده است.</span></div>
+</div>
+
+<h2 style="margin-top:34px">چرا ProCut؟</h2>
+<div class="feats">
+<div><h3>کمترین تعداد شاخه</h3><span>در سفارش‌های کوچک و متوسط، نتیجه با حل دقیق ریاضی برابر است.</span></div>
+<div><h3>پرتِ قابل‌استفاده</h3><span>پرت را در یک شاخه جمع می‌کند تا تکهٔ بلند و مفید بماند، نه چند تکهٔ کوچکِ دور ریختنی.</span></div>
+<div><h3>اول انبار، بعد شاخهٔ نو</h3><span>تکه‌های باقی‌مانده را قبل از شاخهٔ نو مصرف می‌کند تا خرید کمتر شود.</span></div>
+<div><h3>تیغه حساب می‌شود</h3><span>ضخامت تیغه در هر برش لحاظ می‌شود؛ هیچ برشی بیرون از شاخه نمی‌افتد.</span></div>
+<div><h3>سریع و آفلاین</h3><span>بدون اینترنت و روی گوشی؛ حتی ۲۵۰ برش در حدود یک ثانیه.</span></div>
+<div><h3>تاریخچه به نام مشتری</h3><span>نقشهٔ هر سفارش ذخیره می‌شود و هر وقت لازم شد دوباره سراغش می‌روید.</span></div>
+<div><h3>مناسب دست و چشم کارگاه</h3><span>اعداد فارسی و انگلیسی، طول شاخهٔ قابل‌تغییر، حالت روشن و تاریک.</span></div>
+<div><h3>هر نفر، بهینه‌ساز خودش</h3><span>هر شخص داخل کارگاه برنامه بهینه ساز برش خودش را دارد.</span></div>
+<div><h3>اندروید و ویندوز</h3><span>نسخه نصبی برای اندروید و ویندوز؛ هم روی گوشی همراه شخص و هم روی سیستم کارگاه قابل نصب و استفاده است.</span></div>
+<div><h3>ویژگی x2</h3><span>پنجره‌ای که دو عرض و دو قد مساوی دارد، نیاز به وارد کردن چهار عدد ندارد؛ کافی است یک عرض و یک قد بدهید تا نتیجه بهینه‌سازی کاملاً متفاوت و گاهی دقیق‌تر شود. در اغلب برنامه های بهینه ساز برش باید مدام شابلون برش را تغییر دهید، اما اینجا یک‌بار اعداد را می‌زنید، بهینه می‌گیرید و بدون تغییر شابلون، برش جفت را انجام می‌دهید. اگر هم در این حالت بهینه‌سازی مطلوب نبود، با زدن دکمه 2x تمام اعداد واردشده یک‌بار دیگر تکرار می‌شوند تا سریع از نو بهینه بگیرید.</span></div>
+</div>
+
+<h2 style="margin-top:34px">تست در کمتر از یک ثانیه</h2>
+<div class="demo">
+<p class="lead" style="margin:0">این لیست بیش از سی اندازهٔ پشت‌سرهم است. چیدن و بهینه‌سازی دستی‌اش کلی وقت و محاسبه می‌خواهد؛ ProCut نقشهٔ کامل را در کمتر از یک ثانیه می‌دهد.<br><br><span dir="ltr" style="font-size:.9rem;display:block;text-align:left">2990, 420, 420, 420, 420, 420, 420, 420, 2990, 2049, 769, 2340, 1049, 860, 860, 420, 420, 2340, 1379, 2100, 1680, 1020, 740, 420, 2100, 1409, 1409, 1049, 2049, 1449, 1449, 1020, 2020, 1300, 1200, 1020, 420</span></p>
+</div>
+
+<div class="gallery-sec">
+<h2>نمایی از محیط برنامه</h2>
+<div class="stage" aria-label="نمایی از محیط برنامه ProCut">
+<div class="swap-box" id="shots" tabindex="0">
+<img class="active" src="procut1.webp" alt="صفحهٔ ورود طول شاخه، ضخامت تیغه و اندازه‌های برش در ProCut" width="538" height="1200" data-cap="۱. صفحه ورود اطلاعات و اندازه‌های برش">
+<img src="procut2.webp" alt="نقشهٔ برش هر شاخه همراه با مقدار پرت در ProCut" width="518" height="1200" data-cap="۲. نقشه برش شاخه‌ها و مقدار پرت">
+<img src="procut-30cuts.webp" alt="ادامه و نمایش نتیجه تصویر دوم روی سفارش پرتعداد" loading="lazy" data-cap="۳. نمایش نتیجه و ادامه نقشه برش تصویر دوم">
+</div>
+<p class="caption" id="shot-cap">۱. صفحه ورود اطلاعات و اندازه‌های برش</p>
+<div class="dots" id="dots"></div>
+</div>
+</div>
+
+<div class="cta">
+<h2>ProCut را برای کارگاه خودتان بگیرید</h2>
+<p class="lead" style="margin-bottom:16px">یک سفارش واقعی را با ProCut بچینید و پرتش را با روش خودتان مقایسه کنید. برای دریافت نسخه آزمایشی و هماهنگی، همین حالا با ما تماس بگیرید.</p>
+<div class="row"><a class="btn go" href="https://t.me/septoc1">تلگرام</a><a class="btn" href="tel:09215317824">تماس تلفنی</a></div>
+</div>
+
+<h2 style="margin-top:34px">سوالات متداول ProCut</h2>
+<div class="faq">
+<details>
+<summary>آیا برای استفاده از ProCut نیاز به اینترنت هست؟</summary>
+<p>خیر، محاسبه نقشه برش و کار با برنامه به صورت آفلاین انجام می‌شود و در محیط کارگاه بدون مشکل کار می‌کند.</p>
+</details>
+<details>
+<summary>ضخامت تیغه برش در محاسبات حساب می‌شود؟</summary>
+<p>بله، ضخامت تیغه در برش‌ها لحاظ می‌شود تا مجموع اندازه‌ها و برش‌ها از طول شاخه بیرون نزند.</p>
+</details>
+<details>
+<summary>تکه‌های باقی‌مانده انبار هم در برش لحاظ می‌شوند؟</summary>
+<p>بله، می‌توانید تکه‌های موجود در انبار را اضافه کنید تا قبل از رفتن سراغ شاخه نو، از آن‌ها استفاده شود.</p>
+</details>
+<details>
+<summary>چطور تهیه و پشتیبانی می‌شود؟</summary>
+<p>برای دریافت راهنمایی دربارهی نسخه نصبی یا آزمایشی با ما تماس بگیرید</p>
+</details>
+</div>
+</section>
+</main>
+
+<footer id="contact"><div class="w">
+<h3 style="color:var(--text);margin-bottom:10px">ارتباط با سپتاک</h3>
+<div class="row" style="margin-bottom:16px">
+<a class="btn" href="https://t.me/septoc1">تلگرام</a>
+<a class="btn" href="https://instagram.com/septoc1">اینستاگرام</a>
+<a class="btn" href="tel:09215317824">تماس</a>
+<a class="btn" href="septocsoft@gmail.com">ایمیل</a>
+</div>
+© ۲۰۲۶ سپتاک (Septoc)؛ تمامی حقوق محفوظ است.
+</div></footer>
+
+<script>
+(function(){
+var box=document.getElementById('shots'),dots=document.getElementById('dots'),cap=document.getElementById('shot-cap');
+var imgs=[].slice.call(box.querySelectorAll('img')),cur=0,timer=null;
+function mark(i){
+cur=i;
+imgs.forEach(function(im,j){im.classList.toggle('active',j===i)});
+if(cap&&imgs[i]){cap.textContent=imgs[i].getAttribute('data-cap')||''}
+[].forEach.call(dots.children,function(b,j){b.setAttribute('aria-current',j===i)})
+}
+function go(i){mark((i+imgs.length)%imgs.length)}
+function stop(){clearInterval(timer);timer=null}
+function start(){
+if(timer||imgs.length<2||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+timer=setInterval(function(){go(cur+1)},3600)
+}
+imgs.forEach(function(im,i){
+var b=document.createElement('button');
+b.setAttribute('aria-label','تصویر '+(i+1));
+b.addEventListener('click',function(){go(i)});
+dots.appendChild(b)});
+mark(0);
+start();
+['pointerdown','touchstart','focusin','mouseenter'].forEach(function(ev){box.addEventListener(ev,stop,{passive:true})});
+box.addEventListener('mouseleave',start);
+box.addEventListener('keydown',function(e){
+if(e.key==='ArrowLeft'||e.key==='ArrowRight'){go(cur+1)}
+});
+})();
+</script>
+</body>
+</html>
